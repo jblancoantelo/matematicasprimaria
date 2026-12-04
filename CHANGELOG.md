@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de **Matemáticas Primaria**. Las entradas están ordenadas por fecha, de la más reciente a la más antigua.
 
+## [2026-12-04]
+
+### Cambiado
+- El registro de `ROADMAP.md` se ordena ahora de la entrada más reciente a la más antigua, igual que el changelog.
+
 ## [2026-11-28]
 
 ### Añadido

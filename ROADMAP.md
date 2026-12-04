@@ -453,13 +453,15 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 
 ## 📝 Registro
 
+Las entradas están ordenadas de la más reciente a la más antigua.
+
 | Fecha | Cambio |
 | --- | --- |
-| 22/11/2026 | Creación del roadmap. Idea inicial: chat de IA con prompts predefinidos. |
-| 23/11/2026 | Añadidas 25 ideas: aprendizaje, aula y dispositivos, accesibilidad y técnico. |
-| 23/11/2026 | Añadidas 18 ideas más: metacognición, juegos nuevos, panel docente, instalación y gestión. |
-| 24/11/2026 | Añadida la sección 10 con la revisión completa: fallos priorizados, funcionalidades para 4.º, mejoras técnicas y plan por fases. |
-| 25/11/2026 | Fase 0 y las tres prioridades de la revisión aplicadas en el código. |
-| 26/11/2026 | Retirada del roadmap la lista de fallos ya corregidos. |
-| 26/11/2026 | Añadida la sección 11 con la revisión de estado y 13 nuevas propuestas detalladas (Gemini 4 Hydrogen). |
 | 28/11/2026 | Limpieza del roadmap: retirados P0 y los puntos de P1/P2 ya aplicados; documentados historial estructurado, copia completa, semilla, tests y accesibilidad. |
+| 26/11/2026 | Añadida la sección 11 con la revisión de estado y 13 nuevas propuestas detalladas (Gemini 4 Hydrogen). |
+| 26/11/2026 | Retirada del roadmap la lista de fallos ya corregidos. |
+| 25/11/2026 | Fase 0 y las tres prioridades de la revisión aplicadas en el código. |
+| 24/11/2026 | Añadida la sección 10 con la revisión completa: fallos priorizados, funcionalidades para 4.º, mejoras técnicas y plan por fases. |
+| 23/11/2026 | Añadidas 18 ideas más: metacognición, juegos nuevos, panel docente, instalación y gestión. |
+| 23/11/2026 | Añadidas 25 ideas: aprendizaje, aula y dispositivos, accesibilidad y técnico. |
+| 22/11/2026 | Creación del roadmap. Idea inicial: chat de IA con prompts predefinidos. |
