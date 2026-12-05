@@ -13,6 +13,7 @@ Todos los cambios relevantes de **Matemáticas Primaria**. Las entradas están o
 ### Cambiado
 - `MODULOS` y `TAB` se definen una sola vez en `js/comun.js` y `js/core.js` los consume; una prueba comprueba que coinciden con las tarjetas y pestañas del HTML.
 - Los módulos usan las utilidades compartidas de `js/comun.js` en lugar de duplicar el parseo numérico, el formato, los identificadores, los temporizadores y el bloqueo de preguntas.
+- `ROADMAP.md` se limpia y deduplica: se retiran los bloques ya completados (fases 0 y 1, P1 y sus apuntes de estado) y el registro histórico final, y cada idea pendiente queda en una sola ubicación.
 
 ## [2026-12-04]
 

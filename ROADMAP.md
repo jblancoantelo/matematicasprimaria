@@ -100,7 +100,7 @@ Reglas:
 
 #### Fases
 
-1. **Prototipo interno** — chat solo en *Sumas y Restas* y *Divisiones*, con prompts predefinidos y contexto fijo. Sin backend, con clave de pruebas. ✅ validar que las respuestas son útiles.
+1. **Prototipo interno** — chat solo en *Sumas y Restas* y *Divisiones*, con prompts predefinidos y contexto fijo. Sin backend, con clave de pruebas. Validar que las respuestas son útiles.
 2. **Diseño del prompt de sistema** — iterar con ejercicios reales de 3º y 4º, midiendo cuántas veces da la solución antes de tiempo. Guardar los prompts en un archivo versionado (`js/ia/prompts.js`).
 3. **Backend proxy** — endpoint con la clave, límites de uso y caché de respuestas frecuentes (mismo enunciado + mismo error → misma explicación).
 4. **Despliegue en los 16 juegos** — contexto por módulo y prompts específicos.
@@ -154,10 +154,7 @@ Reglas:
 
 - **Modo competición local**: dos jugadores en el mismo dispositivo, por turnos.
 - **Reto diario**: 5 ejercicios mezclados, una vez al día, con racha propia.
-- **Informe semanal** para familias: aciertos, errores más frecuentes y tiempo practicado.
-- **Fichas imprimibles** en PDF a partir de los ejercicios que más falla el alumno.
 - **Cuentas opcionales** para sincronizar entre dispositivos (rompe el «sin servidor», evaluar con cuidado).
-- **Modo docente**: crear una lista de ejercicios y compartirla con un código corto.
 
 ---
 
@@ -175,11 +172,9 @@ Reglas:
 
 ### 2.2 Mejoras de los juegos existentes
 
-- [ ] **Errores frecuentes**: detectar patrones (por ejemplo, siempre falla la resta con llevadas) y avisar en el panel.
 - [ ] **Dificultad adaptativa**: si acierta mucho, subir cifras; si falla, bajarlas.
-- [ ] **Repaso inteligente**: repetir los ejercicios fallados en los días siguientes.
 - [ ] **Más niveles** en *Problemas* (5º–6º) y *Operaciones combinadas* (potencias, corchetes).
-- [ ] **Nuevos módulos** candidatos: porcentajes, medidas de ángulos, simetría, coordenadas, estadística básica, ecuaciones sencillas.
+- [ ] **Nuevos módulos** candidatos: porcentajes, coordenadas y ecuaciones sencillas (los de geometría, datos y azar se detallan en la sección 11).
 - [ ] **Pista visual** en más juegos (como ya ocurre en *Unidades*).
 
 ---
@@ -201,10 +196,9 @@ Reglas:
 
 ## 4. ⚙️ Técnico y calidad ⭐ · M
 
-- [x] **Ampliar las pruebas automáticas** a los generadores de ejercicios (que no produzcan restas negativas, divisiones inexactas, etc.). Hecho el 05/12/2026: hay CI con `node --check` y `node --test`, y pruebas de divisiones, restas, redondeo, romanos, fracciones y problemas.
 - [ ] **Estilo automático** en CI (ESLint + Prettier) y despliegue automático a GitHub Pages.
 - [ ] Separar el HTML en **plantillas por módulo** o generar las secciones con JS para que el archivo no crezca sin control.
-- [ ] Servir los JS como **módulos ES** y eliminar variables globales.
+- [ ] Servir los JS como **módulos ES** y eliminar variables globales (solo si se adopta PWA o servidor local: Chrome bloquea los `import` desde `file://`).
 - [ ] Medir rendimiento en móviles antiguos (los juegos con dibujos en canvas son los más pesados).
 - [ ] **PWA instalable** con service worker: icono en el móvil y uso offline real.
 - [ ] **Copias de seguridad automáticas** y recordatorio si hace semanas que no se exporta.
@@ -219,11 +213,10 @@ Reglas:
 
 - [ ] Vista de **resumen por alumno** (si hay cuentas) o por dispositivo.
 - [ ] **Gráficas** de evolución: aciertos por semana, módulos flojos, racha.
-- [ ] **Informe imprimible** en PDF.
 - [ ] Aviso de **errores repetidos** con enlace directo al ejercicio.
 - [ ] **Recomendaciones** generadas con reglas simples (sin IA obligatoria).
 - [ ] **Mapa curricular LOMLOE**: qué saberes básicos toca cada juego e informe de competencias.
-- [ ] **Informe de una página** para la reunión con familias, listo para imprimir.
+- [ ] **Informe imprimible (PDF)** de una página para la reunión con familias: aciertos, errores frecuentes y tiempo practicado.
 - [ ] **Importar ejercicios en CSV**: el profe prepara una ficha en Excel y la sube.
 - [ ] **Recordatorios locales** opt-in con notificaciones PWA, sin servidor ni cuentas.
 
@@ -237,6 +230,7 @@ Reglas:
 - [ ] **Borrado total** de datos en un clic, incluido el historial del chat.
 - [ ] Revisar la **política del proveedor de IA**: retención, entrenamiento con los datos, ubicación de servidores.
 - [ ] No usar imágenes ni nombres reales en los ejemplos enviados al modelo.
+- [ ] Revisar si **cuentas opcionales** (sección 1.5) y **telemetría anónima** (sección 4) encajan con el modelo sin servidor antes de implementarlas.
 
 ---
 
@@ -286,25 +280,17 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 
 ## 10. 🔍 Revisión completa de la aplicación (24/11/2026)
 
-> Revisión estática de los 16 juegos, `core.js`, `navegacion.js`, el HTML y los 19 ficheros JavaScript (`node --check` sin errores). No se probó en navegador. Esta sección recoge las propuestas que **no estaban ya** en el roadmap; cuando una idea se solapa con otra, se indica.
+> Revisión estática de los 16 juegos, `core.js`, `navegacion.js`, el HTML y los JavaScript del proyecto (`node --check` sin errores). No se probó en navegador. Esta sección conserva solo las propuestas que **no estaban ya** en el roadmap; las que solapaban con las secciones 1–7 se han consolidado allí.
 
 **Conclusión general:** la base es buena y no necesita frameworks. El margen de mejora está en tres frentes: **fiabilidad** (no perder datos ni puntuar dos veces), **feedback que enseñe** (explicar el error, no solo marcarlo) y **progresión real de 4.º** (algunos módulos permiten niveles de 6.º y otros se quedan cortos).
 
-### 10.2 🎓 Funcionalidades para 4.º de Primaria
+### 10.1 🎓 Contenidos propios de 4.º
 
-#### Las seis que priorizaría
+Ideas de esta revisión que **no** estaban ya en las secciones 1–7 (las que solapaban se han consolidado allí):
 
-| Idea | Dónde | Por qué encaja en 4.º | Prioridad | Esfuerzo |
-| --- | --- | --- | --- | --- |
-| 🎯 **Reto diario de 5–8 ejercicios mezclados** | Nuevo módulo o capa sobre los existentes | Sesiones cortas y variadas; hoy el niño tiene que decidir qué practicar | 🔥 | M |
-| 🔁 **Repaso de mis fallos** | Historial central | Volver a los errores a los 1, 3 y 7 días es la mejora pedagógica con más impacto (solapa con *repetición espaciada*) | 🔥 | M |
-| 🎚️ **Modo 4.º con ajustes predefinidos** | Cabecera y módulos | Evita configuraciones de 6.º: divisiones con divisor de 2 cifras, combinadas de 3–5 operaciones, aproximaciones a decena/centena… | 🔥 | S–M |
-| ⚡ **Cálculo mental y estimación** | Nuevo módulo | 60 segundos de + − × ÷, dobles y mitades, “¿qué falta?” y “¿será mayor o menor que…?” (solapa con *cálculo mental exprés* y *sentido numérico*) | 🔥 | S–M |
-| 🍕 **Fracción de una cantidad y equivalentes** | Fracciones | “3/4 de 20”, comparar equivalentes y memory de parejas: contenido clave de 4.º | 🔥 | S–M |
-| 💰 **Decimales: comparar, ordenar, redondear y ×10/100** | Decimales | El módulo actual solo tiene cuadrícula, céntimos, suma y cambio; falta sentido numérico | 🔥 | S–M |
-
-#### Otras ideas muy recomendables
-
+- [ ] **Modo 4.º con ajustes predefinidos.** Evita configuraciones de 6.º: divisiones con divisor de 2 cifras, combinadas de 3–5 operaciones, aproximaciones a decena/centena…
+- [ ] **Fracción de una cantidad.** «3/4 de 20» y comparación de fracciones equivalentes.
+- [ ] **Decimales: comparar, ordenar y redondear.** El módulo actual solo tiene cuadrícula, céntimos, suma y cambio.
 - [ ] **Problemas con datos que sobran o faltan.** “¿Qué dato no necesitas?”, “¿qué dato falta?”, “elige la pregunta que se puede responder”. Trabaja comprensión lectora, no solo cálculo.
 - [ ] **Dinero con céntimos y presupuestos.** Compras con decimales, precio unitario, “3 por 2”, devolución y presupuesto semanal.
 - [ ] **Reloj: tiempo transcurrido y horarios.** “¿Cuánto dura una película de 17:30 a 19:15?”, horarios de trenes, formato de 24 horas y calendario.
@@ -312,60 +298,31 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 - [ ] **Unidades mixtas y problemas de medida.** “2 km 350 m → m”, ordenar medidas, “¿qué pesa más?” y duraciones.
 - [ ] **Comparar y ordenar números grandes.** Hasta 6 cifras, forma desarrollada, recta numérica y valor posicional; complementa **Descomponer** y **Aproximaciones**.
 - [ ] **Datos y gráficos.** Tablas de frecuencia y gráficos de barras: leer datos, responder preguntas y detectar el mayor/menor. Es un bloque de 4.º que ahora no está.
-- [ ] **Detective de errores.** Mostrar un ejercicio resuelto con un fallo y que el niño lo encuentre (ya está en 1.2, pero encaja especialmente en 4.º).
-- [ ] **Pizarra de cálculo.** Un lienzo para hacer la cuenta a mano en problemas, divisiones y multiplicaciones, sin corrección automática.
-- [ ] **Lectura en voz alta.** Leer enunciados e instrucciones con la voz del navegador; ayuda a quien tiene dificultades lectoras o dislexia.
-- [ ] **Modo tranquilo / sin puntos.** Ocultar puntos, rachas, confeti y cronómetro para quien se bloquea con la competición.
-- [ ] **Medallas de constancia y de revisar errores.** No solo por acertar: 7 días seguidos, corregir un fallo, explicar una estrategia.
-- [ ] **Perfiles locales.** Varios hermanos o alumnos en el mismo dispositivo, sin cuentas ni servidor.
-- [ ] **Retos por URL con semilla.** El generador determinista ya existe (`?semilla=...`); falta una pantalla que cree el enlace del reto y lo comparta.
-- [ ] **Modo profe / pizarra digital.** Pantalla grande, ayudas ocultas, temporizador y reinicio bloqueado por PIN.
 
-### 10.3 ⚙️ Mejoras técnicas
-
-> Los seis arreglos de estabilidad de P0 ya están aplicados (ver **Fase 0** en el plan por fases).
-
-#### P1 — Arquitectura y datos ✅ (hecha el 05/12/2026)
-
-- ✅ **`js/comun.js` ampliado**: `parseNum`, `fmt`, `crearId`, `programarSiguiente`, `cancelarSiguiente`, `bloquearPregunta`, `desbloquearPregunta` y `preguntaBloqueada`, además de utilidades matemáticas compartidas.
-- ✅ **Tests de los generadores**: `node --test` cubre divisiones con resto válido, restas no negativas, redondeo, romanos, fracciones equivalentes y problemas sin resultados negativos.
-- ✅ **Configuración centralizada**: `MODULOS` y `TAB` viven solo en `js/comun.js` y una prueba comprueba que coinciden con las tarjetas y las pestañas del HTML.
-
-#### P2 — Calidad, accesibilidad y plataforma (1–2 semanas)
+### 10.2 ⚙️ Mejoras técnicas
 
 - [ ] **Repaso responsive manual**: probar a 320, 360, 768 y 1024 px y usar variables CSS para el tamaño de celda en divisiones y multiplicaciones (el `overflow-x: auto` ya está).
-- [ ] **PWA instalable**: `manifest.json`, iconos y service worker (funciona en GitHub Pages por HTTPS; en `file://` no se instala).
 - [ ] **CSP y seguridad**: escapar todo contenido de usuario, evitar inyección de fórmulas en CSV y añadir CSP después de quitar los `onclick` inline de sumas y tablas.
 - [ ] **Limpieza**: quitar funciones muertas en `divisiones.js` (`filaProducto`, `filaGuion`, `dashSpan`, `filaGuionPuntitos`), añadir `'use strict'`, unificar `var`/`let`/`const` y estilos con tokens comunes.
-- [ ] **No pasar a módulos ES mientras se quiera abrir con doble clic**: Chrome bloquea los `import` desde `file://`. Si se adopta PWA o servidor local, entonces sí.
 
-### 10.4 🗺️ Plan por fases
+### 10.3 🗺️ Plan por fases
 
 | Fase | Contenido | Duración |
 | --- | --- | --- |
-| **0. Estabilidad** ✅ | Arreglos P0: doble puntuación, temporizadores, contrarreloj de tablas, cambio de tipo en unidades, coma decimal y confirmaciones (hecha el 25/11/2026) | 1–2 días |
-| **1. Base para 4.º** ✅ | Historial estructurado, renderizado perezoso, copia de seguridad completa, utilidades compartidas, semilla y primeros tests (hecha el 28/11/2026) | 3–5 días |
 | **2. Contenido de 4.º** | Modo 4.º, cálculo mental y estimación, fracción de cantidad, decimales y problemas con datos que sobran o faltan | 1 semana |
 | **3. Plataforma** | PWA, perfiles locales, lectura en voz alta, pizarra y modo profe | 2 semanas |
 
-**Criterios de aceptación de la fase 0:** una misma respuesta no puede puntuar dos veces; cambiar de pestaña o generar no deja temporizadores vivos; el contrarreloj no borra historial; cambiar el tipo de unidad no rompe los ejercicios; no hay scroll horizontal a 320 px; todos los inputs tienen nombre accesible.
-
-**Recomendación:** las fases 0 y 1 y la limpieza técnica P1 ya están completas. El siguiente paso natural es la fase 2 (contenido de 4.º), empezando por el cálculo mental y la fracción de cantidad.
+**Recomendación:** las fases 0 y 1 ya están hechas y registradas en `CHANGELOG.md`. El siguiente paso natural es la fase 2 (contenido de 4.º), empezando por el cálculo mental y la fracción de cantidad.
 
 ---
 
 ## 11. ✨ Nuevas propuestas — Gemini 4 Hydrogen (26/11/2026)
 
-> Revisión realizada por **Gemini 4 Hydrogen** contrastando `ROADMAP.md` con `CHANGELOG.md`, `README.md` y `js/core.js`. Recoge una lista detallada de **nuevas ideas** adaptadas a 3.º–4.º de Primaria y a la arquitectura estática sin servidor, además de apuntes de estado para mantener el roadmap al día.
+> Revisión realizada por **Gemini 4 Hydrogen** contrastando `ROADMAP.md` con `CHANGELOG.md`, `README.md` y `js/core.js`. Recoge una lista detallada de **nuevas ideas** adaptadas a 3.º–4.º de Primaria y a la arquitectura estática sin servidor.
 
-### 11.1 🔍 Apuntes sobre el estado actual del roadmap
+> **Enfoque para la IA (sección 1.1):** antes de conectar un LLM con clave o proxy, conviene implementar primero la **opción D (explicaciones deterministas por reglas)** según el error típico (llevadas, decimales, orden de operaciones), garantizando uso 100 % offline y sin riesgos de exposición de claves.
 
-- **Estado actualizado (28/11/2026):** el historial estructurado, la migración a `mates_v4_progreso`, el renderizado perezoso, la gestión de cuota, la copia de seguridad completa, `js/comun.js` y el generador con semilla ya están implementados. También están hechos casi todos los puntos de accesibilidad de P2 y `ROADMAP.md`, `README.md` y `AGENTS.md` están al día.
-- **Pendiente de una próxima limpieza:** ~~ampliar `js/comun.js` con `parseNum`, `fmt`, `crearId`, `programarSiguiente` y `bloquearPregunta`, añadir tests de los generadores y centralizar `MODULOS`/`TAB` frente a las tarjetas del HTML~~. Hecho el 05/12/2026: P1 completo (utilidades compartidas, pruebas de generadores y configuración centralizada).
-- **Duplicidades y tensiones a consolidar en una próxima limpieza:** varias ideas aparecen repetidas entre las secciones 1–7 y la 10 (*Detective de errores*, *Repetición espaciada*, *Cálculo mental*, *Reto diario*, *Perfiles locales*, *Retos por URL*, *Modo proyector/profe*, *Modo sin puntos*, *Lectura en voz alta*, *Pizarra*, *PWA* y *Tests*). Además, conviene alinear la propuesta de *módulos ES* (sección 4) con la restricción de doble clic `file://` (10.3 P2), y revisar si *cuentas opcionales* / *telemetría* encajan con la política de privacidad cero-servidor (sección 6).
-- **Enfoque para la IA (sección 1.1):** antes de conectar un LLM con clave o proxy, conviene implementar primero la **opción D (explicaciones deterministas por reglas)** según el error típico (llevadas, decimales, orden de operaciones), garantizando uso 100 % offline y sin riesgos de exposición de claves.
-
-### 11.2 📚 Nuevos contenidos y mecánicas matemáticas
+### 11.1 📚 Nuevos contenidos y mecánicas matemáticas
 
 #### 🔎 El número escondido y prueba de la operación 🔥 · S
 - **Dónde:** nuevos modos dentro de **Sumas y Restas**, **Tablas de Multiplicar** y **Divisiones**.
@@ -403,7 +360,7 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 - **Por qué encaja en 3.º–4.º:** introduce el bloque de Estadística y Azar del currículo con apoyo gráfico inmediato y sin fórmulas complejas.
 - **Implementación:** SVG dinámico de urna/ruleta con preguntas de opción múltiple.
 
-### 11.3 🎮 Mejoras sobre los 16 juegos actuales
+### 11.2 🎮 Mejoras sobre los 16 juegos actuales
 
 #### 🧮 Casillas opcionales de llevadas y guía columna a columna 🔥 · M
 - **Dónde:** **Sumas y Restas**, **Multiplicaciones** y **Divisiones**.
@@ -429,7 +386,7 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 - **Por qué encaja:** transforma la práctica infinita en objetivos asumibles para niños de 8–10 años y reduce el abandono por cansancio.
 - **Implementación:** contador de sesión independiente del historial acumulado; se desactiva libremente para práctica continua.
 
-### 11.4 🏫 Aula, familias y distribución offline
+### 11.3 🏫 Aula, familias y distribución offline
 
 #### 🖨️ Modo impresión directa (`@media print`) 🔥 · S
 - **Dónde:** hoja de estilos global + vistas de **Problemas**, **Sumas**, **Divisiones** y **Unidades**.
@@ -448,21 +405,3 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 - **Qué es:** un script sencillo que incrusta `css/*.css` y `js/*.js` dentro de una copia única `Aventuras_Matematicas_portable.html`.
 - **Por qué encaja:** en colegios es muy frecuente que un docente haga «Guardar página como» o descargue solo `Matematicas_Primaria.html` y al abrirlo en otro equipo le falten los estilos y scripts. Con una versión portable en `dist/` o en *Releases* de GitHub, el archivo funciona de verdad con un doble clic en cualquier sitio.
 - **Implementación:** script Node sin dependencias externas (`fs.readFileSync` + sustitución de `<link>` y `<script>`).
-
----
-
-## 📝 Registro
-
-Las entradas están ordenadas de la más reciente a la más antigua.
-
-| Fecha | Cambio |
-| --- | --- |
-| 05/12/2026 | Aplicado P1: `js/comun.js` ampliado, pruebas de generadores, `problemas-datos.js` y configuración centralizada de módulos. |
-| 28/11/2026 | Limpieza del roadmap: retirados P0 y los puntos de P1/P2 ya aplicados; documentados historial estructurado, copia completa, semilla, tests y accesibilidad. |
-| 26/11/2026 | Añadida la sección 11 con la revisión de estado y 13 nuevas propuestas detalladas (Gemini 4 Hydrogen). |
-| 26/11/2026 | Retirada del roadmap la lista de fallos ya corregidos. |
-| 25/11/2026 | Fase 0 y las tres prioridades de la revisión aplicadas en el código. |
-| 24/11/2026 | Añadida la sección 10 con la revisión completa: fallos priorizados, funcionalidades para 4.º, mejoras técnicas y plan por fases. |
-| 23/11/2026 | Añadidas 18 ideas más: metacognición, juegos nuevos, panel docente, instalación y gestión. |
-| 23/11/2026 | Añadidas 25 ideas: aprendizaje, aula y dispositivos, accesibilidad y técnico. |
-| 22/11/2026 | Creación del roadmap. Idea inicial: chat de IA con prompts predefinidos. |
