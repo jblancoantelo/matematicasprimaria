@@ -120,8 +120,8 @@ Reglas:
 | --- | --- | --- | --- |
 | 🕵️ **Detective de errores** | Mostrar un ejercicio ya resuelto con un fallo y que el alumno lo encuentre y lo corrija. Enseña a revisar. | 🔥 | S |
 | 🗣️ **«Explícamelo tú»** | El alumno escribe o graba cómo lo ha resuelto y recibe una valoración con rúbrica simple (o IA). Técnica Feynman. | 🔥 | M |
-| 🔁 **Repetición espaciada** | Los fallos vuelven a los 1, 3 y 7 días, no solo en la misma sesión. | 🔥 | M |
-| ⚡ **Cálculo mental exprés** | 60 segundos de operaciones sencillas, aparte de los 16 juegos. | ⭐ | S |
+| 🔁 **Repetición espaciada** | Los fallos vuelven a los 1, 3 y 7 días desde el historial central, no solo en la misma sesión. | 🔥 | M |
+| ⚡ **Cálculo mental exprés** | 60 segundos de operaciones sencillas, dobles, mitades y «¿qué falta?», aparte de los 16 juegos. | ⭐ | S |
 | 📏 **Sentido numérico** | Antes de calcular: «¿el resultado será mayor o menor que 100?». Barato y muy útil. | 🔥 | S |
 | 🧱 **Manipulativos virtuales** | Regletas, bloques base 10, recta numérica y fracciones circulares para quien va justo. | ⭐ | L |
 | 🌍 **Matemáticas de la vida real** | Mini-lecciones con tickets de compra, recetas, horarios y presupuestos. | ⭐ | M |
@@ -153,7 +153,7 @@ Reglas:
 ### 1.5 Otras ideas 💭
 
 - **Modo competición local**: dos jugadores en el mismo dispositivo, por turnos.
-- **Reto diario**: 5 ejercicios mezclados, una vez al día, con racha propia.
+- **Reto diario**: 5–8 ejercicios mezclados, una vez al día, con racha propia.
 - **Cuentas opcionales** para sincronizar entre dispositivos (rompe el «sin servidor», evaluar con cuidado).
 
 ---
@@ -202,7 +202,7 @@ Reglas:
 - [ ] Medir rendimiento en móviles antiguos (los juegos con dibujos en canvas son los más pesados).
 - [ ] **PWA instalable** con service worker: icono en el móvil y uso offline real.
 - [ ] **Copias de seguridad automáticas** y recordatorio si hace semanas que no se exporta.
-- [ ] **Editor de ejercicios para el profe**: crear una ficha propia y compartirla por enlace.
+- [ ] **Editor de ejercicios para el profe**: crear una ficha propia y compartirla por enlace o con un código corto.
 - [ ] **Telemetría anónima opcional** (solo aciertos/fallos por tipo de ejercicio) para saber qué mejorar.
 - [ ] **Pruebas con niños reales** antes de cada versión grande, con una lista de tareas corta.
 - [ ] **App instalable de verdad** (TWA o Capacitor) con icono propio para Android/iOS.
@@ -216,7 +216,7 @@ Reglas:
 - [ ] Aviso de **errores repetidos** con enlace directo al ejercicio.
 - [ ] **Recomendaciones** generadas con reglas simples (sin IA obligatoria).
 - [ ] **Mapa curricular LOMLOE**: qué saberes básicos toca cada juego e informe de competencias.
-- [ ] **Informe imprimible (PDF)** de una página para la reunión con familias: aciertos, errores frecuentes y tiempo practicado.
+- [ ] **Informe imprimible (PDF)** de una página para la reunión con familias, con opción de resumen semanal: aciertos, errores frecuentes y tiempo practicado.
 - [ ] **Importar ejercicios en CSV**: el profe prepara una ficha en Excel y la sube.
 - [ ] **Recordatorios locales** opt-in con notificaciones PWA, sin servidor ni cuentas.
 
@@ -288,9 +288,9 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 
 Ideas de esta revisión que **no** estaban ya en las secciones 1–7 (las que solapaban se han consolidado allí):
 
-- [ ] **Modo 4.º con ajustes predefinidos.** Evita configuraciones de 6.º: divisiones con divisor de 2 cifras, combinadas de 3–5 operaciones, aproximaciones a decena/centena…
-- [ ] **Fracción de una cantidad.** «3/4 de 20» y comparación de fracciones equivalentes.
-- [ ] **Decimales: comparar, ordenar y redondear.** El módulo actual solo tiene cuadrícula, céntimos, suma y cambio.
+- [ ] **Modo 4.º con ajustes predefinidos** 🔥 · S–M. Evita configuraciones de 6.º: divisiones con divisor de 2 cifras, combinadas de 3–5 operaciones, aproximaciones a decena/centena…
+- [ ] **Fracción de una cantidad** 🔥 · S–M. «3/4 de 20» y comparación de fracciones equivalentes.
+- [ ] **Decimales: comparar, ordenar y redondear** 🔥 · S–M. El módulo actual solo tiene cuadrícula, céntimos, suma y cambio.
 - [ ] **Problemas con datos que sobran o faltan.** “¿Qué dato no necesitas?”, “¿qué dato falta?”, “elige la pregunta que se puede responder”. Trabaja comprensión lectora, no solo cálculo.
 - [ ] **Dinero con céntimos y presupuestos.** Compras con decimales, precio unitario, “3 por 2”, devolución y presupuesto semanal.
 - [ ] **Reloj: tiempo transcurrido y horarios.** “¿Cuánto dura una película de 17:30 a 19:15?”, horarios de trenes, formato de 24 horas y calendario.
@@ -390,7 +390,7 @@ Ideas de esta revisión que **no** estaban ya en las secciones 1–7 (las que so
 
 #### 🖨️ Modo impresión directa (`@media print`) 🔥 · S
 - **Dónde:** hoja de estilos global + vistas de **Problemas**, **Sumas**, **Divisiones** y **Unidades**.
-- **Qué es:** reglas `@media print` para que pulsar `Ctrl+P` / Imprimir oculte cabecera, pestañas, botones e historiales y genere una ficha limpia en papel con espacio para **Nombre**, **Fecha** y cálculo manual.
+- **Qué es:** reglas `@media print` para que pulsar `Ctrl+P` / Imprimir oculte cabecera, pestañas, botones e historiales y genere una ficha limpia en papel con espacio para **Nombre**, **Fecha** y cálculo manual. Admite además una ficha personalizada con los ejercicios que más falla el alumno.
 - **Por qué encaja:** aporta fichas imprimibles reales de forma inmediata, sin librerías de PDF ni mantenimiento adicional.
 - **Implementación:** CSS puro en `css/base.css` / `css/global.css`.
 
