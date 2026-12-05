@@ -153,7 +153,7 @@ Reglas:
 ### 1.5 Otras ideas 💭
 
 - **Modo competición local**: dos jugadores en el mismo dispositivo, por turnos.
-- **Reto diario**: 5–8 ejercicios mezclados, una vez al día, con racha propia.
+- **Reto diario**: 5–8 ejercicios mezclados, una vez al día, con racha propia; da sesiones cortas y variadas sin que el alumno tenga que decidir qué practicar.
 - **Cuentas opcionales** para sincronizar entre dispositivos (rompe el «sin servidor», evaluar con cuidado).
 
 ---
@@ -174,7 +174,7 @@ Reglas:
 
 - [ ] **Dificultad adaptativa**: si acierta mucho, subir cifras; si falla, bajarlas.
 - [ ] **Más niveles** en *Problemas* (5º–6º) y *Operaciones combinadas* (potencias, corchetes).
-- [ ] **Nuevos módulos** candidatos: porcentajes, coordenadas y ecuaciones sencillas (los de geometría, datos y azar se detallan en la sección 11).
+- [ ] **Nuevos módulos** candidatos: porcentajes, medidas de ángulos, simetría, coordenadas, estadística básica y ecuaciones sencillas (los de geometría, datos y azar se detallan en la sección 11).
 - [ ] **Pista visual** en más juegos (como ya ocurre en *Unidades*).
 
 ---
@@ -289,8 +289,8 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 Ideas de esta revisión que **no** estaban ya en las secciones 1–7 (las que solapaban se han consolidado allí):
 
 - [ ] **Modo 4.º con ajustes predefinidos** 🔥 · S–M. Evita configuraciones de 6.º: divisiones con divisor de 2 cifras, combinadas de 3–5 operaciones, aproximaciones a decena/centena…
-- [ ] **Fracción de una cantidad** 🔥 · S–M. «3/4 de 20» y comparación de fracciones equivalentes.
-- [ ] **Decimales: comparar, ordenar y redondear** 🔥 · S–M. El módulo actual solo tiene cuadrícula, céntimos, suma y cambio.
+- [ ] **Fracción de una cantidad** 🔥 · S–M. «3/4 de 20» y comparación de fracciones equivalentes; contenido clave de 4.º.
+- [ ] **Decimales: comparar, ordenar y redondear** 🔥 · S–M. El módulo actual solo tiene cuadrícula, céntimos, suma y cambio; falta sentido numérico.
 - [ ] **Problemas con datos que sobran o faltan.** “¿Qué dato no necesitas?”, “¿qué dato falta?”, “elige la pregunta que se puede responder”. Trabaja comprensión lectora, no solo cálculo.
 - [ ] **Dinero con céntimos y presupuestos.** Compras con decimales, precio unitario, “3 por 2”, devolución y presupuesto semanal.
 - [ ] **Reloj: tiempo transcurrido y horarios.** “¿Cuánto dura una película de 17:30 a 19:15?”, horarios de trenes, formato de 24 horas y calendario.
