@@ -3,18 +3,13 @@
       let actual = null;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
+      let pregunta = { bloqueada: true };
       let inicioPregunta = 0;
 
       function mostrarFraccion(){ return document.getElementById('tab-fracciones').classList.contains('active'); }
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
-
-      function mcd(a, b){
-        a = Math.abs(a); b = Math.abs(b);
-        while (b) { const t = a % b; a = b; b = t; }
-        return a || 1;
-      }
+      const randInt = Comun.randInt;
+      const simplificar = Comun.simplificar;
 
       function barra(num, den, clase){
         let h = '<div class="fr-bar">';
@@ -32,12 +27,7 @@
         return null;
       }
 
-      function simplificar(n, d){
-        const g = mcd(n, d);
-        return { n: n / g, d: d / g };
-      }
-
-      function iguales(a, b){ return a.n * b.d === b.n * a.d; }
+      function iguales(a, b){ return Comun.sonEquivalentes(a.n, a.d, b.n, b.d); }
 
       document.addEventListener('keydown', function(e){
         if (e.key !== 'Enter') return;
@@ -59,7 +49,7 @@
         document.getElementById('fr-resultado').className = '';
         document.getElementById('fr-respuesta').value = '';
         actual = null;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
 
         const visual = document.getElementById('fr-visual');
         const enunciado = document.getElementById('fr-enunciado');
@@ -101,15 +91,15 @@
           enunciado.innerHTML = `¿Qué símbolo va en el hueco? <strong>${n1}/${d1} [ ] ${n2}/${d2}</strong>. Escribe <strong>&gt;</strong>, <strong>&lt;</strong> o <strong>=</strong>.`;
         }
         if (actual) actual.enunciado = enunciado.textContent;
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function verificar(){
-        if (!actual || respondido) return;
+        if (!actual || Comun.preguntaBloqueada(pregunta)) return;
         const entrada = document.getElementById('fr-respuesta').value.trim();
         if (entrada === '') return;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         let esCorrecto = false;
         const resultado = document.getElementById('fr-resultado');
 

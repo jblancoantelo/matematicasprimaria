@@ -201,7 +201,7 @@ Reglas:
 
 ## 4. ⚙️ Técnico y calidad ⭐ · M
 
-- [ ] **Ampliar las pruebas automáticas** a los generadores de ejercicios (que no produzcan restas negativas, divisiones inexactas, etc.). Ya hay CI con `node --check` y `node --test`.
+- [x] **Ampliar las pruebas automáticas** a los generadores de ejercicios (que no produzcan restas negativas, divisiones inexactas, etc.). Hecho el 05/12/2026: hay CI con `node --check` y `node --test`, y pruebas de divisiones, restas, redondeo, romanos, fracciones y problemas.
 - [ ] **Estilo automático** en CI (ESLint + Prettier) y despliegue automático a GitHub Pages.
 - [ ] Separar el HTML en **plantillas por módulo** o generar las secciones con JS para que el archivo no crezca sin control.
 - [ ] Servir los JS como **módulos ES** y eliminar variables globales.
@@ -325,11 +325,11 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 
 > Los seis arreglos de estabilidad de P0 ya están aplicados (ver **Fase 0** en el plan por fases).
 
-#### P1 — Arquitectura y datos (3–5 días)
+#### P1 — Arquitectura y datos ✅ (hecha el 05/12/2026)
 
-- [ ] **Ampliar `js/comun.js`**: ya concentra `escaparHtml`, `separarMiles`, `randInt`, `elegir`, `barajar` y la semilla; faltan `parseNum`, `fmt`, `crearId`, `programarSiguiente` y `bloquearPregunta`, que siguen duplicados en casi todos los módulos.
-- [ ] **Tests de los generadores**: `node --test` para divisiones exactas, restas no negativas, redondeo, romanos, fracciones equivalentes y problemas sin resultados negativos. Ya existen pruebas de `js/comun.js`, de la estructura del HTML y del flujo de integración continua.
-- [ ] **Configuración centralizada de módulos**: `MODULOS` y `TAB` están duplicados en `core.js` y en las tarjetas del HTML.
+- ✅ **`js/comun.js` ampliado**: `parseNum`, `fmt`, `crearId`, `programarSiguiente`, `cancelarSiguiente`, `bloquearPregunta`, `desbloquearPregunta` y `preguntaBloqueada`, además de utilidades matemáticas compartidas.
+- ✅ **Tests de los generadores**: `node --test` cubre divisiones con resto válido, restas no negativas, redondeo, romanos, fracciones equivalentes y problemas sin resultados negativos.
+- ✅ **Configuración centralizada**: `MODULOS` y `TAB` viven solo en `js/comun.js` y una prueba comprueba que coinciden con las tarjetas y las pestañas del HTML.
 
 #### P2 — Calidad, accesibilidad y plataforma (1–2 semanas)
 
@@ -350,7 +350,7 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 
 **Criterios de aceptación de la fase 0:** una misma respuesta no puede puntuar dos veces; cambiar de pestaña o generar no deja temporizadores vivos; el contrarreloj no borra historial; cambiar el tipo de unidad no rompe los ejercicios; no hay scroll horizontal a 320 px; todos los inputs tienen nombre accesible.
 
-**Recomendación:** las fases 0 y 1 ya están completas. El siguiente paso natural es la fase 2 (contenido de 4.º), empezando por el cálculo mental y la fracción de cantidad.
+**Recomendación:** las fases 0 y 1 y la limpieza técnica P1 ya están completas. El siguiente paso natural es la fase 2 (contenido de 4.º), empezando por el cálculo mental y la fracción de cantidad.
 
 ---
 
@@ -361,7 +361,7 @@ Regla práctica: nada entra en la versión publicada sin funcionar **sin conexi�
 ### 11.1 🔍 Apuntes sobre el estado actual del roadmap
 
 - **Estado actualizado (28/11/2026):** el historial estructurado, la migración a `mates_v4_progreso`, el renderizado perezoso, la gestión de cuota, la copia de seguridad completa, `js/comun.js` y el generador con semilla ya están implementados. También están hechos casi todos los puntos de accesibilidad de P2 y `ROADMAP.md`, `README.md` y `AGENTS.md` están al día.
-- **Pendiente de una próxima limpieza:** ampliar `js/comun.js` con `parseNum`, `fmt`, `crearId`, `programarSiguiente` y `bloquearPregunta`, añadir tests de los generadores y centralizar `MODULOS`/`TAB` frente a las tarjetas del HTML.
+- **Pendiente de una próxima limpieza:** ~~ampliar `js/comun.js` con `parseNum`, `fmt`, `crearId`, `programarSiguiente` y `bloquearPregunta`, añadir tests de los generadores y centralizar `MODULOS`/`TAB` frente a las tarjetas del HTML~~. Hecho el 05/12/2026: P1 completo (utilidades compartidas, pruebas de generadores y configuración centralizada).
 - **Duplicidades y tensiones a consolidar en una próxima limpieza:** varias ideas aparecen repetidas entre las secciones 1–7 y la 10 (*Detective de errores*, *Repetición espaciada*, *Cálculo mental*, *Reto diario*, *Perfiles locales*, *Retos por URL*, *Modo proyector/profe*, *Modo sin puntos*, *Lectura en voz alta*, *Pizarra*, *PWA* y *Tests*). Además, conviene alinear la propuesta de *módulos ES* (sección 4) con la restricción de doble clic `file://` (10.3 P2), y revisar si *cuentas opcionales* / *telemetría* encajan con la política de privacidad cero-servidor (sección 6).
 - **Enfoque para la IA (sección 1.1):** antes de conectar un LLM con clave o proxy, conviene implementar primero la **opción D (explicaciones deterministas por reglas)** según el error típico (llevadas, decimales, orden de operaciones), garantizando uso 100 % offline y sin riesgos de exposición de claves.
 
@@ -457,6 +457,7 @@ Las entradas están ordenadas de la más reciente a la más antigua.
 
 | Fecha | Cambio |
 | --- | --- |
+| 05/12/2026 | Aplicado P1: `js/comun.js` ampliado, pruebas de generadores, `problemas-datos.js` y configuración centralizada de módulos. |
 | 28/11/2026 | Limpieza del roadmap: retirados P0 y los puntos de P1/P2 ya aplicados; documentados historial estructurado, copia completa, semilla, tests y accesibilidad. |
 | 26/11/2026 | Añadida la sección 11 con la revisión de estado y 13 nuevas propuestas detalladas (Gemini 4 Hydrogen). |
 | 26/11/2026 | Retirada del roadmap la lista de fallos ya corregidos. |

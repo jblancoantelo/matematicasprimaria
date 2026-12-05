@@ -3,12 +3,11 @@
       let actual = null;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
+      let pregunta = { bloqueada: true };
       let inicioPregunta = 0;
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
-
-      function mcd(a, b){ while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+      const randInt = Comun.randInt;
+      const mcd = Comun.mcd;
       function mcm(a, b){ return (a / mcd(a, b)) * b; }
 
       function generar(){
@@ -64,13 +63,13 @@
             caja.appendChild(bot);
           });
         }
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function elegir(bot, valor){
-        if (!actual || respondido) return;
-        respondido = true;
+        if (!actual || Comun.preguntaBloqueada(pregunta)) return;
+        Comun.bloquearPregunta(pregunta);
         const esCorrecto = valor === actual.correcta;
         const resultado = document.getElementById('md-resultado');
         bot.classList.add(esCorrecto ? 'seleccionada-bien' : 'seleccionada-mal');

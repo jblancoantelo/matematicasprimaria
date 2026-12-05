@@ -4,32 +4,9 @@
       var KEY_ANTERIOR = 'mates_v3_progreso';
       var HIST_MAX = 1000;          // respuestas guardadas por juego (las más recientes)
 
-      var MODULOS = {
-        sy:  { n: 'Sumas y Restas',         e: '🧮' },
-        tm:  { n: 'Tablas de Multiplicar',  e: '✖️' },
-        um:  { n: 'Unidades Métricas',      e: '📏' },
-        fr:  { n: 'Fracciones',             e: '🍕' },
-        de:  { n: 'Decimales y dinero',     e: '💰' },
-        re:  { n: 'El Reloj',               e: '🕐' },
-        nr:  { n: 'Números Romanos',        e: '🏛️' },
-        pa:  { n: 'Perímetro y Área',       e: '📐' },
-        md:  { n: 'Múltiplos y Divisores',  e: '🔢' },
-        dm:  { n: 'Descomponer números',    e: '🧩' },
-        dv:  { n: 'Divisiones',             e: '➗' },
-        mu:  { n: 'Multiplicaciones',       e: '✖️' },
-        ap:  { n: 'Aproximaciones',         e: '🎯' },
-        pm:  { n: 'Propiedades',            e: '🔁' },
-        oc:  { n: 'Operaciones combinadas', e: '🧠' },
-        pr:  { n: 'Problemas',              e: '🤔' }
-      };
-
-      // Identificadores de las pestañas (los usa window.irA).
-      var TAB = {
-        sy: 'sumas', tm: 'tablas', um: 'unidades', fr: 'fracciones', de: 'decimales',
-        re: 'reloj', nr: 'romanos', pa: 'figuras', md: 'multiplos', dm: 'descomponer',
-        dv: 'divisiones', mu: 'multiplicaciones', ap: 'aproximar', pm: 'propiedades',
-        oc: 'combinadas', pr: 'problemas'
-      };
+      // Configuración compartida con el resto de la aplicación (js/comun.js).
+      var MODULOS = window.Comun.MODULOS;
+      var TAB = window.Comun.TAB;
 
       var s;
       function defaultState(){

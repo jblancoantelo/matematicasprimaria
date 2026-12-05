@@ -8,7 +8,7 @@ Este repositorio es **Matemáticas Primaria** (título visible: *Aventuras Matem
 
 - **SPA sin build**: no hay `package.json`, bundler, framework ni dependencias externas. Todo es **HTML5 + CSS3 + JavaScript vanilla** y se ejecuta abriendo el HTML en el navegador (también publicado en GitHub Pages).
 - **Una sola página con pestañas**: el HTML contiene todos los módulos como `<section id="tab-<modulo>" class="tab-panel">`; solo la que tiene la clase `active` se muestra (`css/base.css`).
-- **Orden de carga importante**: primero `js/navegacion.js`, después `js/comun.js` (utilidades compartidas), luego `js/core.js` y a continuación cada módulo. Los módulos dependen de `window.MatesCore` y de `window.irA`, así que no deben cargarse antes.
+- **Orden de carga importante**: primero `js/navegacion.js`, después `js/comun.js` (utilidades compartidas), luego `js/core.js` y a continuación cada módulo. `js/problemas-datos.js` se carga justo antes de `js/problemas.js`. Los módulos dependen de `window.MatesCore`, `window.Comun` y de `window.irA`, así que no deben cargarse antes.
 - **Persistencia local**: todo el progreso e historial vive en `localStorage`. No hay backend ni envío de datos.
 
 ### `js/navegacion.js`
@@ -23,7 +23,11 @@ Gestiona el cambio de pestaña sin recargar:
 
 Se carga antes que `core.js` y expone **`window.Comun`** (y `module.exports` para las pruebas en Node):
 
-- `escaparHtml`, `separarMiles`/`separar`, `randInt`/`aleatorioInt`, `elegir`, `barajar`.
+- `escaparHtml`, `separarMiles`/`separar`, `parseNum`, `fmt`, `crearId`.
+- `randInt`/`aleatorioInt`, `elegir`, `barajar`.
+- `programarSiguiente`/`cancelarSiguiente`, `bloquearPregunta`/`desbloquearPregunta`/`preguntaBloqueada`.
+- `mcd`, `simplificar`, `sonEquivalentes`, `redondear`, `aRomano`, `deRomano`, `crearDivision`, `generarOperandos`.
+- `MODULOS` y `TAB`: configuración única de los 16 módulos (nombre, emoji y pestaña); `core.js` la consume.
 - `mulberry32`, `hashSemilla`, `leerSemilla`, `activarSemilla`, `semilla`.
 - Al cargarse, si la URL lleva `?semilla=...`, sustituye `Math.random` por un generador `mulberry32` determinista. Sin ese parámetro no cambia nada.
 
@@ -56,7 +60,7 @@ Cada módulo es un fichero en `js/` que se ejecuta como **IIFE**, mantiene su es
 | 1 | Sumas y restas | `tab-sumas` | `sumas.js` | `sumas.css` | `sy-` / `sy_` | `sy` |
 | 2 | Tablas de multiplicar | `tab-tablas` | `tablas.js` | `tablas.css` | `tm-` / `tm_` | `tm` |
 | 3 | Unidades métricas | `tab-unidades` | `unidades.js` | `unidades.css` | `um-` | `um` |
-| 4 | Problemas | `tab-problemas` | `problemas.js` | `problemas.css` | `pr-` | `pr` |
+| 4 | Problemas | `tab-problemas` | `problemas.js` + `problemas-datos.js` | `problemas.css` | `pr-` | `pr` |
 | 5 | Fracciones | `tab-fracciones` | `fracciones.js` | `fracciones.css` | `fr-` | `fr` |
 | 6 | Decimales y dinero | `tab-decimales` | `decimales.js` | `decimales.css` | `de-` | `de` |
 | 7 | El reloj | `tab-reloj` | `reloj.js` | `reloj.css` | `re-` | `re` |
@@ -89,6 +93,7 @@ Algunos módulos mantienen un historial propio además del centralizado:
 - Para no interferir entre juegos, el atajo **Enter** comprueba primero que la pestaña está activa, con un helper local del tipo `mostrarSumas()` que consulta `#tab-sumas.active`.
 - Cada verificación llama a `MatesCore.registrar(<clave>, ok, lineas)`; si solo se puntúa sin detalle se usa `MatesCore.puntuar(<clave>, ok)`.
 - Los historiales usan `<ul id="<prefijo>-listaHistorial">`; las clases de acierto/error son `<prefijo>-correcto` / `<prefijo>-incorrecto`, salvo `pm` y `oc` (`pm-ok`/`pm-ko`, `oc-ok`/`oc-ko`, definidas en `core.js`).
+- Antes de duplicar utilidades, usa **`Comun`**: `parseNum`, `fmt`, `crearId`, `programarSiguiente`/`cancelarSiguiente` y `bloquearPregunta`/`preguntaBloqueada`.
 - El texto de la interfaz va en **español**, con lenguaje adaptado a 3.º–4.º de Primaria.
 - Accesibilidad: usar `button` con `type="button"`, etiquetas `label` asociadas y `aria-live`/`aria-expanded` donde ya se hace.
 

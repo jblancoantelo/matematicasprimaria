@@ -18,24 +18,17 @@
       let filas = [];
       let aciertos = 0;
       let errores = 0;
-      let comprobado = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       MatesCore.registrarCancelador(cancelarSiguiente);
 
-      function separar(n){
-        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      }
+      const separar = Comun.separarMiles;
 
       function generar(){
         cancelarSiguiente();
@@ -81,13 +74,13 @@
 
         document.getElementById('dm-resultado').textContent = '';
         document.getElementById('dm-resultado').className = '';
-        comprobado = false;
+        Comun.desbloquearPregunta(pregunta);
         if (filas[0]) filas[0].input.focus();
         inicioPregunta = Date.now();
       }
 
       function comprobar(){
-        if (!filas.length || comprobado) return;
+        if (!filas.length || Comun.preguntaBloqueada(pregunta)) return;
         const rows = document.getElementById('dm-rows');
         rows.querySelectorAll('.dm-ayuda').forEach(function(e){ e.remove(); });
         filas.forEach(function(f){ f.ayuda = null; });
@@ -120,7 +113,7 @@
           resultado.textContent = '✅ ¡Correcto! ' + textoNum + ' =' + suma + '.';
           resultado.className = 'dm-correcto';
           aciertos++;
-          comprobado = true;
+          Comun.bloquearPregunta(pregunta);
           programarSiguiente(generar, 2600);
         } else {
           resultado.textContent = '❌ Revisa las filas en rojo: ' + bien + ' de ' + total + ' bien. Corrige y vuelve a pulsar «Comprobar».';

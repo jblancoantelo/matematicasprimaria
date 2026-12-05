@@ -9,18 +9,13 @@
       let crTimer = null;
       let crAciertos = 0;
       let crFin = false;
-      let respondido = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       const tablaSel = document.getElementById('tm-tabla');
       const respuesta = document.getElementById('tm-respuesta');
@@ -75,7 +70,7 @@
 
       window.tm_generarPregunta = function() {
         cancelarSiguiente();
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         numTabla = elegirTabla();
         numAleatorio = elegirMultiplicando();
 
@@ -88,12 +83,12 @@
       };
 
       window.tm_verificar = function() {
-        if (respondido) return;
+        if (Comun.preguntaBloqueada(pregunta)) return;
         if (crFin) return;
         if (crActivo && crRestantes <= 0) return;
         const respuestaUsuario = parseInt(respuesta.value);
         if (Number.isNaN(respuestaUsuario)) return;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         const resultadoCorrecto = numTabla * numAleatorio;
         const resultado = document.getElementById('tm-resultado');
 

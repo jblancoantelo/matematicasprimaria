@@ -5,23 +5,18 @@
       let decP = 0, intW = 0, C = 0, lb = 0;
       let aciertos = 0;
       let errores = 0;
-      let comprobado = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       MatesCore.registrarCancelador(cancelarSiguiente);
 
-      function aleatorioInt(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
-      function separar(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      const aleatorioInt = Comun.randInt;
+      const separar = Comun.separarMiles;
 
       function formato(escalado, dec){
         const s = String(escalado);
@@ -165,7 +160,7 @@
         lb = String(B).length;
         intW = ea + eb;
         C = intW + decP;
-        comprobado = false;
+        Comun.desbloquearPregunta(pregunta);
 
         document.getElementById('mu-resultado').textContent = '';
         document.getElementById('mu-resultado').className = '';
@@ -203,7 +198,7 @@
       }
 
       function comprobar(){
-        if (comprobado) return;
+        if (Comun.preguntaBloqueada(pregunta)) return;
         const resultado = document.getElementById('mu-resultado');
         let todoBien = true;
 
@@ -231,7 +226,7 @@
           cajasSuma.forEach(function(c){ c.classList.remove('mul-bien'); c.classList.add('mul-mal'); });
         }
 
-        comprobado = true;
+        Comun.bloquearPregunta(pregunta);
         document.getElementById('mu-comprobar').disabled = true;
 
         const aTxt = formato(A, da);

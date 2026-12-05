@@ -174,8 +174,9 @@ Aprende y practica el **orden de las operaciones** con sumas, restas, multiplica
 mates/
 ├── Matematicas_Primaria.html   # Página principal (estructura y módulos)
 ├── tests/
-│   ├── comun.test.js           # Pruebas de las utilidades compartidas
-│   └── estructura.test.js      # Comprobaciones del HTML y del núcleo
+│   ├── comun.test.js           # Pruebas de las utilidades compartidas y generadores
+│   ├── problemas.test.js       # Plantillas de problemas (sin resultados negativos)
+│   └── estructura.test.js      # Comprobaciones del HTML, módulos y núcleo
 ├── .github/
 │   └── workflows/ci.yml        # Integración continua (Node + node --test)
 ├── css/
@@ -199,6 +200,7 @@ mates/
     ├── sumas.js                # Módulo 1
     ├── tablas.js               # Módulo 2
     ├── unidades.js             # Módulo 3
+    ├── problemas-datos.js      # Plantillas puras de problemas (probadas con Node)
     ├── problemas.js            # Módulo 4
     ├── fracciones.js           # Módulo 5
     ├── decimales.js            # Módulo 6

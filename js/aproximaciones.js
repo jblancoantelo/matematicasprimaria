@@ -9,28 +9,21 @@
       let correcta = 0;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       MatesCore.registrarCancelador(cancelarSiguiente);
 
-      function separar(n){
-        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      }
+      const separar = Comun.separarMiles;
 
       function generar(){
         cancelarSiguiente();
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         const cifras = parseInt(document.getElementById('ap-cifras').value, 10);
         const min = Math.pow(10, cifras - 1);
         const max = Math.pow(10, cifras) - 1;
@@ -41,7 +34,7 @@
         const aport = document.getElementById('ap-orden');
         if (aport.value !== String(orden)) aport.value = String(orden);
 
-        correcta = Math.round(numero / orden) * orden;
+        correcta = Comun.redondear(numero, orden);
 
         const enunciado = document.getElementById('ap-enunciado');
         enunciado.innerHTML = 'Aproxima <strong>' + separar(numero) + '</strong> a la <strong>' + ORDENES[String(orden)] + '</strong>.';
@@ -50,16 +43,16 @@
         document.getElementById('ap-resultado').textContent = '';
         document.getElementById('ap-resultado').className = '';
         document.getElementById('ap-respuesta').focus();
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function comprobar(){
-        if (respondido) return;
+        if (Comun.preguntaBloqueada(pregunta)) return;
         const txt = document.getElementById('ap-respuesta').value.trim();
         if (txt === '') return;
-        respondido = true;
-        const val = parseFloat(txt.replace(/\s/g, '').replace(',', '.'));
+        Comun.bloquearPregunta(pregunta);
+        const val = Comun.parseNum(txt);
         const esCorrecto = !isNaN(val) && val === correcta;
         const resultado = document.getElementById('ap-resultado');
 

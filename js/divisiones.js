@@ -6,23 +6,18 @@
       let pasoActual = 0;
       let aciertos = 0;
       let errores = 0;
-      let comprobado = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       MatesCore.registrarCancelador(cancelarSiguiente);
 
-      function aleatorioInt(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
-      function separar(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      const aleatorioInt = Comun.randInt;
+      const separar = Comun.separarMiles;
 
       // Planifica los pasos de la división (como se hace en el papel)
       function calcularPasos(){
@@ -80,28 +75,16 @@
         actualizarOpcionesDvs();
         const dvdC = parseInt(document.getElementById('dv-dvdCifras').value, 10);
         const dvsC = parseInt(document.getElementById('dv-dvsCifras').value, 10);
-        const dvsMin = Math.max(2, Math.pow(10, dvsC - 1));
-        const dvsMax = Math.min(leerLimite(), Math.pow(10, dvsC) - 1);
-        const minDividendo = Math.pow(10, dvdC - 1);
-        const maxDividendo = Math.pow(10, dvdC) - 1;
-
-        let intentos = 0;
-        do {
-          divisor = aleatorioInt(dvsMin, dvsMax);
-          const cocMin = Math.max(1, Math.ceil(minDividendo / divisor));
-          const cocMax = Math.floor(maxDividendo / divisor);
-          if (cocMax < cocMin) { intentos++; continue; }
-          cociente = aleatorioInt(cocMin, cocMax);
-          const restoMax = Math.min(divisor - 1, maxDividendo - divisor * cociente);
-          resto = aleatorioInt(0, restoMax);
-          dividendo = divisor * cociente + resto;
-          intentos++;
-        } while (String(dividendo).length !== dvdC && intentos < 200);
+        const generado = Comun.crearDivision(dvdC, dvsC, leerLimite());
+        dividendo = generado.dividendo;
+        divisor = generado.divisor;
+        cociente = generado.cociente;
+        resto = generado.resto;
 
         dgs = String(dividendo).split('').map(Number);
         calcularPasos();
         pasoActual = 0;
-        comprobado = false;
+        Comun.desbloquearPregunta(pregunta);
 
         document.getElementById('dv-resultado').textContent = '';
         document.getElementById('dv-resultado').className = '';
@@ -305,11 +288,11 @@
       }
 
       function comprobarFinal(){
-        if (pasoActual !== pasos.length || comprobado) return;
+        if (pasoActual !== pasos.length || Comun.preguntaBloqueada(pregunta)) return;
         const qStr = pasos.map(function(p){ return p.qd; }).join('');
         const bien = Number(qStr) === cociente && pasos[pasos.length - 1].rem === resto;
         const resultado = document.getElementById('dv-resultado');
-        comprobado = true;
+        Comun.bloquearPregunta(pregunta);
         document.getElementById('dv-paso').disabled = true;
 
         if (bien) {
@@ -345,7 +328,7 @@
       }
 
       function accion(){
-        if (comprobado) return;
+        if (Comun.preguntaBloqueada(pregunta)) return;
         if (pasoActual < pasos.length) comprobarPaso();
         else comprobarFinal();
       }

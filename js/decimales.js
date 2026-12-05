@@ -3,20 +3,13 @@
       let actual = null;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
+      let pregunta = { bloqueada: true };
       let inicioPregunta = 0;
 
       function mostrarDecimales(){ return document.getElementById('tab-decimales').classList.contains('active'); }
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
-
-      function parseNum(s){
-        if (s == null) return NaN;
-        const t = ('' + s).trim().replace(/\s+/g, '').replace(',', '.');
-        if (t === '') return NaN;
-        const n = Number(t);
-        return Number.isFinite(n) ? n : NaN;
-      }
+      const randInt = Comun.randInt;
+      const parseNum = Comun.parseNum;
 
       function roughlyEqual(a, b){
         const diff = Math.abs(a - b);
@@ -47,7 +40,7 @@
         document.getElementById('de-resultado').className = '';
         document.getElementById('de-respuesta').value = '';
         actual = null;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
 
         const visual = document.getElementById('de-visual');
         const enunciado = document.getElementById('de-enunciado');
@@ -84,15 +77,15 @@
           enunciado.innerHTML = `Una compra cuesta <strong>${fmtEuro(precio / 100)}</strong> y pagas con <strong>${fmtEuro(paga)}</strong>. ¿Cuánto te devuelven?`;
         }
         if (actual) actual.enunciado = enunciado.textContent;
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function verificar(){
-        if (!actual || respondido) return;
+        if (!actual || Comun.preguntaBloqueada(pregunta)) return;
         const entrada = document.getElementById('de-respuesta').value.trim();
         if (entrada === '') return;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         const valor = parseNum(entrada);
         const esCorrecto = Number.isFinite(valor) && roughlyEqual(valor, actual.correcta);
         const resultado = document.getElementById('de-resultado');

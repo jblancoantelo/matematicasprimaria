@@ -34,7 +34,7 @@
       let aciertos = 0;
       let errores = 0;
 
-      function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+      const randInt = Comun.randInt;
       function el(id){ return document.getElementById(id); }
 
       function campo(i, etiqueta, clase){
@@ -381,7 +381,7 @@
           return;
         }
 
-        const nums = vals.map(function(v){ return Number(v.replace(',', '.')); });
+        const nums = vals.map(Comun.parseNum);
         const ok = nums.every(function(n, i){
           return Number.isFinite(n) && n === actual.esperados[i];
         });

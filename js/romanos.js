@@ -3,29 +3,11 @@
       let actual = null;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
+      let pregunta = { bloqueada: true };
       let inicioPregunta = 0;
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
-
-      const VALORES = { I:1, V:5, X:10, L:50, C:100, D:500, M:1000 };
-      function aRomano(n){
-        const vals = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
-        let r = '', num = n;
-        vals.forEach(function(v){
-          while (num >= v[0]) { r += v[1]; num -= v[0]; }
-        });
-        return r;
-      }
-      function aNormal(rom){
-        let tot = 0, prev = 0;
-        for (let i = rom.length - 1; i >= 0; i--) {
-          const v = VALORES[rom[i]] || 0;
-          if (v < prev) tot -= v; else tot += v;
-          prev = v;
-        }
-        return tot;
-      }
+      const randInt = Comun.randInt;
+      const aRomano = Comun.aRomano;
 
       function mostrarRomanos(){ return document.getElementById('tab-romanos').classList.contains('active'); }
 
@@ -58,15 +40,15 @@
           enunciado.innerHTML = '¿Qué número normal es <strong>' + rom + '</strong>?';
         }
         if (actual) actual.enunciado = enunciado.textContent;
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function verificar(){
-        if (!actual || respondido) return;
+        if (!actual || Comun.preguntaBloqueada(pregunta)) return;
         const entrada = document.getElementById('nr-respuesta').value.trim();
         if (entrada === '') return;
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         let esCorrecto = false;
         if (actual.tipo === 'aromano') {
           esCorrecto = entrada.toUpperCase().replace(/\s+/g, '') === actual.correcta;

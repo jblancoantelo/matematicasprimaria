@@ -55,3 +55,31 @@ test('existe el borrado total de datos', () => {
   assert.match(html, /id="btn-borrar-todo"/);
   assert.match(core, /function borrarTodo\(/);
 });
+
+test('la configuración de módulos coincide con las tarjetas y las pestañas', () => {
+  const Comun = require('../js/comun.js');
+  const claves = Object.keys(Comun.MODULOS);
+  assert.strictEqual(claves.length, 16, 'deberían ser 16 módulos');
+
+  const tarjetas = [...html.matchAll(/data-ir="([^"]+)"/g)].map((m) => m[1]);
+  const tabs = [...new Set(claves.map((k) => Comun.TAB[k]))].sort();
+  assert.deepStrictEqual([...new Set(tarjetas)].sort(), tabs);
+
+  for (const k of claves) {
+    const mod = Comun.MODULOS[k];
+    assert.ok(mod.n && mod.e && mod.tab, 'el módulo ' + k + ' está incompleto');
+    assert.ok(html.includes('id="tab-' + mod.tab + '"'), 'falta la pestaña ' + mod.tab);
+    assert.ok(html.includes('data-ir="' + mod.tab + '"'), 'falta la tarjeta ' + mod.tab);
+  }
+
+  assert.match(core, /window\.Comun\.MODULOS/);
+  assert.match(core, /window\.Comun\.TAB/);
+});
+
+test('las plantillas de problemas se cargan antes que su módulo', () => {
+  const iDatos = html.indexOf('src="js/problemas-datos.js"');
+  const iProblemas = html.indexOf('src="js/problemas.js"');
+  assert.ok(iDatos !== -1, 'falta js/problemas-datos.js');
+  assert.ok(iProblemas !== -1, 'falta js/problemas.js');
+  assert.ok(iDatos < iProblemas, 'problemas-datos.js debe cargarse antes');
+});

@@ -7,18 +7,13 @@
       let M = 1;                 // 10^maxDec
       let totalAciertos = 0;
       let totalErrores = 0;
-      let respondido = true;
-      let timerSiguiente = null;
+      let pregunta = { bloqueada: true };
+      let temporizador = { timer: null };
       let inicioPregunta = 0;
 
-      function cancelarSiguiente(){
-        if (timerSiguiente) { clearTimeout(timerSiguiente); timerSiguiente = null; }
-      }
+      function cancelarSiguiente(){ Comun.cancelarSiguiente(temporizador); }
 
-      function programarSiguiente(fn, ms){
-        cancelarSiguiente();
-        timerSiguiente = setTimeout(function(){ timerSiguiente = null; fn(); }, ms);
-      }
+      function programarSiguiente(fn, ms){ Comun.programarSiguiente(temporizador, fn, ms); }
 
       MatesCore.registrarCancelador(cancelarSiguiente);
 
@@ -34,7 +29,7 @@
         }
       });
 
-      function aleatorio(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
+      const aleatorio = Comun.randInt;
 
       function opcionesEnteras() {
         let h = '';
@@ -50,28 +45,6 @@
           h += `<option value="${c}">${c} decimale${c === 1 ? '' : 's'}</option>`;
         }
         return h;
-      }
-
-      // Genera un número con `ei` cifras enteras y `ed` decimales, devuelto escalado
-      // a unidades de 10^-maxDec (columna decimal común de la operación).
-      function genNumero(ei, ed, minEsc) {
-        const step = Math.pow(10, maxDec - ed);
-        const intMin = ei === 1 ? 1 : Math.pow(10, ei - 1);
-        const intMax = Math.pow(10, ei) - 1;
-        const kMax = Math.pow(10, ed) - 1;
-        for (let intento = 0; intento < 300; intento++) {
-          const int = aleatorio(intMin, intMax);
-          const k = ed > 0 ? aleatorio(0, kMax) : 0;
-          const v = int * M + k * step;
-          if (minEsc !== undefined && v < minEsc) continue;
-          return v;
-        }
-        let int = intMax;
-        let v = int * M;
-        if (minEsc !== undefined && v < minEsc) {
-          v = v + Math.ceil((minEsc - v) / step) * step;
-        }
-        return v;
       }
 
       function renderizarSelectoCifras() {
@@ -110,7 +83,7 @@
 
       window.sy_generarPregunta = function() {
         cancelarSiguiente();
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         operacion = document.getElementById('sy-tipo').value;
         if (operacion === '') {
           document.getElementById('sy-resultado').textContent = '⚠️ Elige primero «Suma» o «Resta».';
@@ -124,25 +97,10 @@
           eis.push(parseInt(document.getElementById('sy-ce-' + i).value, 10));
           eds.push(parseInt(document.getElementById('sy-cd-' + i).value, 10));
         }
-        maxDec = Math.max.apply(null, eds);
-        M = Math.pow(10, maxDec);
-
-        numeros = [];
-        for (let i = 1; i < veces; i++) numeros.push(genNumero(eis[i], eds[i]));
-
-        if (operacion === 'suma') {
-          numeros.unshift(genNumero(eis[0], eds[0]));
-        } else {
-          const S = numeros.reduce(function(a, b){ return a + b; }, 0);
-          const step0 = Math.pow(10, maxDec - eds[0]);
-          const minEsc = Math.ceil(S / step0) * step0;
-          let ei0 = eis[0];
-          const hi = function(ei){
-            return (Math.pow(10, ei) - 1) * M + (Math.pow(10, eds[0]) - 1) * step0;
-          };
-          while (hi(ei0) < minEsc) ei0++;
-          numeros.unshift(genNumero(ei0, eds[0], minEsc));
-        }
+        const generado = Comun.generarOperandos(eis, eds, operacion);
+        maxDec = generado.maxDec;
+        M = generado.M;
+        numeros = generado.numeros;
 
         const simbolo = operacion === 'suma' ? '+' : '−';
         numerosDisplay = numeros.map(function(v){
@@ -164,7 +122,7 @@
         document.getElementById('sy-resultado').className = '';
 
         sy_generarInputsRespuesta();
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       };
 
@@ -225,7 +183,7 @@
       }
 
       window.sy_verificar = function() {
-        if (respondido) return;
+        if (Comun.preguntaBloqueada(pregunta)) return;
         const inputs = Array.prototype.slice.call(document.querySelectorAll('#sy-respuestaContainer input'));
         const intInputs = inputs.filter(i => !i.classList.contains('sy-dec'));
         const decInputs = inputs.filter(i => i.classList.contains('sy-dec'));
@@ -244,7 +202,7 @@
 
         if (intTxt === '' && decScaled === 0) return;
 
-        respondido = true;
+        Comun.bloquearPregunta(pregunta);
         const numUsuario = (intTxt === '' ? 0 : parseInt(intTxt, 10)) * M + decScaled;
         const r = resultadoCorrecto();
         const correctoMostrar = formatearRes(r);

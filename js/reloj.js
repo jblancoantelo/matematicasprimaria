@@ -3,10 +3,10 @@
       let actual = null;
       let aciertos = 0;
       let errores = 0;
-      let respondido = true;
+      let pregunta = { bloqueada: true };
       let inicioPregunta = 0;
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+      const randInt = Comun.randInt;
 
       function fmtHora(h, m){ return h + ':' + (m < 10 ? '0' : '') + m; }
 
@@ -136,13 +136,13 @@
           bot.addEventListener('click', function(){ elegir(bot, op); });
           caja.appendChild(bot);
         });
-        respondido = false;
+        Comun.desbloquearPregunta(pregunta);
         inicioPregunta = Date.now();
       }
 
       function elegir(bot, valor){
-        if (!actual || respondido) return;
-        respondido = true;
+        if (!actual || Comun.preguntaBloqueada(pregunta)) return;
+        Comun.bloquearPregunta(pregunta);
         const esCorrecto = valor === actual.correcta;
         const resultado = document.getElementById('re-resultado');
         bot.classList.add(esCorrecto ? 'seleccionada-bien' : 'seleccionada-mal');

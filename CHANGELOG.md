@@ -2,6 +2,18 @@
 
 Todos los cambios relevantes de **Matemáticas Primaria**. Las entradas están ordenadas por fecha, de la más reciente a la más antigua.
 
+## [2026-12-05]
+
+### Añadido
+- `js/comun.js` incorpora `parseNum`, `fmt`, `crearId`, `programarSiguiente`, `cancelarSiguiente`, `bloquearPregunta`, `desbloquearPregunta` y `preguntaBloqueada`.
+- Utilidades matemáticas compartidas en `js/comun.js`: `mcd`, `simplificar`, `sonEquivalentes`, `redondear`, `aRomano`, `deRomano`, `crearDivision` y `generarOperandos`.
+- Nuevo `js/problemas-datos.js` con las plantillas de **problemas**, separadas de la interfaz para poder probarlas.
+- Pruebas de los generadores en `tests/comun.test.js` y `tests/problemas.test.js`: divisiones con resto válido, restas no negativas, redondeo, romanos, fracciones equivalentes y problemas sin resultados negativos.
+
+### Cambiado
+- `MODULOS` y `TAB` se definen una sola vez en `js/comun.js` y `js/core.js` los consume; una prueba comprueba que coinciden con las tarjetas y pestañas del HTML.
+- Los módulos usan las utilidades compartidas de `js/comun.js` en lugar de duplicar el parseo numérico, el formato, los identificadores, los temporizadores y el bloqueo de preguntas.
+
 ## [2026-12-04]
 
 ### Cambiado

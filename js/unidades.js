@@ -6,8 +6,6 @@
         capacidad: { u:["kl","hl","dal","l","dl","cl","ml"], mult:[1000,100,10,1,0.1,0.01,0.001], rango:[1,900], nota:"Cada paso hacia la derecha multiplica ×10 (unidad más pequeña). Cada paso hacia la izquierda divide ÷10 (unidad más grande)." },
         tiempo:    { u:["h","min","s"], mult:[3600,60,1], rango:[1,120], nota:"En el tiempo cada paso hacia la derecha multiplica ×60 (1 hora = 60 minutos, 1 minuto = 60 segundos)." }
       };
-      const nf = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 6 });
-
       const $ = (sel) => document.querySelector(sel);
       const exerciseList = $("#um-exerciseList");
       const scorePill = $("#um-scorePill");
@@ -38,23 +36,11 @@
       let currentSettings = null;
       let currentHistoryId = null;
 
-      function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+      const randInt = Comun.randInt;
 
-      function nuevoId(){
-        try {
-          if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
-        } catch (e) {}
-        return 'um-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      }
+      function nuevoId(){ return Comun.crearId('um'); }
 
-      function escaparHtml(txt){
-        return String(txt == null ? '' : txt)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+      const escaparHtml = Comun.escaparHtml;
 
       function leerHistorial(){
         try {
@@ -106,15 +92,8 @@
         return Number.parseFloat(result.toFixed(6));
       }
 
-      function fmt(x){ return nf.format(x); }
-
-      function parseNum(s){
-        if(s==null) return NaN;
-        const t = (""+s).trim().replace(/\s+/g,"").replace(",",".");
-        if(t==="") return NaN;
-        const n = Number(t);
-        return Number.isFinite(n)? n : NaN;
-      }
+      const fmt = Comun.fmt;
+      const parseNum = Comun.parseNum;
 
       function renderExercises(list){
         exerciseList.innerHTML = "";
@@ -339,10 +318,10 @@
             ? TIPOS[ajustes.type].u.join("-") : "km-mm";
           const resumen = `${tTipo}, saltos≤${ajustes.maxJump}, decimales=${ajustes.decimals}, ejercicios=${ajustes.count}`;
           (Array.isArray(entry.items) ? entry.items : []).forEach(it=>{
-            const deStr = `${nf.format(it.value)} ${it.from}`;
+            const deStr = `${fmt(it.value)} ${it.from}`;
             const aStr = it.to;
             const userStr = (it.user == null ? '' : String(it.user)).replaceAll('"','""');
-            const corrStr = nf.format(it.correct);
+            const corrStr = fmt(it.correct);
             const okStr = it.ok ? "SI" : "NO";
             lines.push([
               fecha, hora, it.n, deStr, aStr, `"${userStr}"`, corrStr, okStr, entry.timeSec, `"${resumen}"`
